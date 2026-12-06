@@ -1203,277 +1203,7 @@
     }
 
     /* =========================================================
-       11. BUILD THE OUTFIT
-       ========================================================= */
-    .build { overflow: clip; }
-    .styler {
-      display: grid;
-      gap: clamp(1.5rem, 4vw, 3.5rem);
-    }
-    .picker {
-      padding-block: clamp(1.2rem, 2.6vw, 1.9rem);
-      border-top: 1px solid var(--line-strong);
-    }
-    .picker:first-child { padding-top: 0; border-top: 0; }
-    .picker-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: flex-start;
-      gap: .8rem;
-    }
-    .picker-head h3 {
-      font-family: var(--serif);
-      font-size: clamp(1.65rem, 3vw, 2.3rem);
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -.02em;
-    }
-    .picker-head .picker-index {
-      font-size: .55rem;
-      font-weight: 500;
-      letter-spacing: .13em;
-      color: var(--red);
-    }
-    .picker-head .picker-value {
-      max-width: 42%;
-      margin-left: auto;
-      overflow: hidden;
-      font-size: .56rem;
-      font-weight: 500;
-      letter-spacing: .1em;
-      text-align: right;
-      text-overflow: ellipsis;
-      text-transform: uppercase;
-      white-space: nowrap;
-      color: var(--ink-soft);
-    }
-    .options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .45rem;
-      margin-top: .9rem;
-    }
-    .option {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      min-height: 46px;
-      padding: .35rem .8rem .35rem .35rem;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      background: transparent;
-      font-size: .67rem;
-      font-weight: 500;
-      line-height: 1.2;
-      transition: background-color .25s, border-color .25s, color .25s;
-    }
-    .option:hover { border-color: var(--ink); }
-    .option[aria-pressed="true"] {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
-    }
-    .opt-swatch {
-      width: 32px; height: 32px;
-      flex: none;
-      overflow: hidden;
-      border: 1px solid rgba(23, 20, 15, .25);
-      border-radius: 50%;
-      background-color: #d8b9a7;
-      background-image:
-        linear-gradient(135deg, transparent 46%, rgba(23, 20, 15, .2) 47%, transparent 53%),
-        radial-gradient(circle at 35% 30%, rgba(244, 239, 229, .55), transparent 45%);
-    }
-    .option[aria-pressed="true"] .opt-swatch { border-color: rgba(244, 239, 229, .42); }
-    .opt-swatch--ink { background-color: var(--ink); }
-    .opt-swatch--butter { background-color: var(--butter); }
-    .opt-swatch--olive { background-color: #8a8b6e; }
-    .opt-swatch--paper { background-color: #d7cbb5; }
-    .opt-swatch--red { background-color: var(--red); }
-
-    .look-board {
-      position: relative;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      box-shadow: 12px 12px 0 rgba(178, 58, 38, .2);
-    }
-    .look-board-top,
-    .look-board-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: .9rem 1rem;
-    }
-    .look-board-top {
-      border-bottom: 1px solid var(--line-strong);
-      font-size: .55rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .look-board-top .look-id { color: var(--ink-soft); }
-    .shuffle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      padding: .3rem 0;
-      border: 0;
-      border-bottom: 1px solid var(--line-strong);
-      background: none;
-      font-size: .55rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      transition: color .2s, border-color .2s;
-    }
-    .shuffle-btn:hover { color: var(--red); border-color: var(--red); }
-    .look-canvas {
-      --look-bg: #d8b9a7;
-      --look-ink: var(--ink);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-height: 330px;
-      aspect-ratio: 4 / 5;
-      padding: 1rem;
-      overflow: hidden;
-      background-color: var(--look-bg);
-      background-image:
-        radial-gradient(circle at 75% 18%, rgba(244, 239, 229, .3), transparent 34%),
-        linear-gradient(rgba(23, 20, 15, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 20, 15, .06) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
-      color: var(--look-ink);
-      transition: background-color .55s var(--ease-soft);
-    }
-    .look-canvas[data-tone="ink"] {
-      --look-bg: var(--ink);
-      --look-ink: var(--paper);
-      background-image:
-        radial-gradient(circle at 72% 18%, rgba(178, 58, 38, .45), transparent 38%),
-        linear-gradient(rgba(244, 239, 229, .07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 239, 229, .07) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
-    }
-    .look-canvas[data-tone="butter"] {
-      --look-bg: var(--butter);
-      background-image:
-        radial-gradient(circle at 75% 18%, rgba(244, 239, 229, .55), transparent 35%),
-        linear-gradient(rgba(23, 20, 15, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 20, 15, .06) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
-    }
-    .look-canvas[data-tone="clay"] { --look-bg: #d8b9a7; }
-    .look-canvas[data-tone="olive"] {
-      --look-bg: #a9ab8b;
-      background-image:
-        radial-gradient(circle at 25% 82%, rgba(244, 239, 229, .42), transparent 44%),
-        linear-gradient(rgba(23, 20, 15, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 20, 15, .06) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
-    }
-    .look-canvas[data-tone="red"] {
-      --look-bg: var(--red);
-      --look-ink: var(--paper);
-      background-image:
-        radial-gradient(circle at 75% 20%, rgba(232, 216, 174, .24), transparent 38%),
-        linear-gradient(rgba(244, 239, 229, .08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 239, 229, .08) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
-    }
-    .look-canvas::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px dashed currentColor;
-      opacity: .28;
-      pointer-events: none;
-    }
-    .look-canvas-top {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: .54rem;
-      font-weight: 500;
-      letter-spacing: .11em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-    .look-canvas-top span:last-child { text-align: right; }
-    .look-big-mark {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      display: grid;
-      place-items: center;
-      font-family: var(--serif);
-      font-size: clamp(8rem, 35vw, 14rem);
-      line-height: .8;
-      letter-spacing: -.07em;
-      opacity: .2;
-      user-select: none;
-      pointer-events: none;
-    }
-    .look-pins {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      gap: .4rem;
-      margin-top: auto;
-    }
-    .look-pin {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: .55rem .7rem;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: .59rem;
-      line-height: 1.35;
-      text-transform: uppercase;
-    }
-    .look-pin small {
-      font-size: .5rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      color: var(--ink-soft);
-    }
-    .look-pin strong {
-      max-width: 66%;
-      font-size: .61rem;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-align: right;
-    }
-    .look-board-foot {
-      flex-wrap: wrap;
-      border-top: 1px solid var(--line-strong);
-    }
-    .look-summary {
-      max-width: 36ch;
-      font-size: .66rem;
-      line-height: 1.55;
-      color: var(--ink-soft);
-    }
-    .look-summary strong { color: var(--ink); font-weight: 600; }
-
-    @media (min-width: 600px) {
-      .look-canvas { aspect-ratio: 5 / 5.2; }
-    }
-    @media (min-width: 980px) {
-      .styler { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); align-items: start; }
-      .look-board { position: sticky; top: calc(var(--header-h) + 2rem); }
-      .look-canvas { min-height: 400px; }
-    }
-
-    /* =========================================================
-       12. WHAT I POST
+       11. WHAT I POST
        ========================================================= */
     .post-list { border-top: 1px solid var(--line-strong); }
     .post-row {
@@ -1547,7 +1277,7 @@
     }
 
     /* =========================================================
-       13. BRAND COLLABORATIONS
+       12. BRAND COLLABORATIONS
        ========================================================= */
     .case-grid {
       display: grid;
@@ -1672,7 +1402,7 @@
     }
 
     /* =========================================================
-       14. WORK WITH ME / PACKAGES
+       13. WORK WITH ME / PACKAGES
        ========================================================= */
     .packages {
       display: grid;
@@ -1813,7 +1543,7 @@
     }
 
     /* =========================================================
-       15. TESTIMONIALS
+       14. TESTIMONIALS
        ========================================================= */
     .love-grid {
       display: grid;
@@ -1870,7 +1600,7 @@
     }
 
     /* =========================================================
-       16. CONTACT
+       15. CONTACT
        ========================================================= */
     .contact {
       background: var(--red-deep);
@@ -2044,7 +1774,7 @@
     }
 
     /* =========================================================
-       17. FOOTER
+       16. FOOTER
        ========================================================= */
     .footer {
       background: var(--ink);
@@ -2115,7 +1845,7 @@
     .footer-bottom a:hover { color: var(--butter); }
 
     /* =========================================================
-       18. REDUCED MOTION & SMALL TWEAKS
+       17. REDUCED MOTION & SMALL TWEAKS
        ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -2168,22 +1898,19 @@
         <a class="story-link" href="#lookbook" data-section="lookbook" aria-label="Chapter 3: Lookbook">
           <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">Lookbook</span>
         </a>
-        <a class="story-link" href="#build" data-section="build" aria-label="Chapter 4: Build the outfit">
-          <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">Build</span>
-        </a>
-        <a class="story-link" href="#content" data-section="content" aria-label="Chapter 5: What I post">
+        <a class="story-link" href="#content" data-section="content" aria-label="Chapter 4: What I post">
           <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">The mix</span>
         </a>
-        <a class="story-link" href="#collabs" data-section="collabs" aria-label="Chapter 6: Brand collaborations">
+        <a class="story-link" href="#collabs" data-section="collabs" aria-label="Chapter 5: Brand collaborations">
           <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">Collabs</span>
         </a>
-        <a class="story-link" href="#work" data-section="work" aria-label="Chapter 7: Work with me">
+        <a class="story-link" href="#work" data-section="work" aria-label="Chapter 6: Work with me">
           <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">Work</span>
         </a>
-        <a class="story-link" href="#love" data-section="love" aria-label="Chapter 8: Testimonials">
+        <a class="story-link" href="#love" data-section="love" aria-label="Chapter 7: Testimonials">
           <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">Love</span>
         </a>
-        <a class="story-link" href="#contact" data-section="contact" aria-label="Chapter 9: Contact">
+        <a class="story-link" href="#contact" data-section="contact" aria-label="Chapter 8: Contact">
           <span class="story-bar"><span class="story-fill"></span></span><span class="story-label">Contact</span>
         </a>
       </nav>
@@ -2540,134 +2267,14 @@
     </section>
 
     <!-- ======================================================
-         04 — BUILD THE OUTFIT
-         Buttons set data-group, data-label and data-tone.
-         The preview + dialog are driven by a tiny script below.
-         ====================================================== -->
-    <section class="section section--butter build" id="build" data-chapter="Build the outfit" aria-labelledby="build-title">
-      <div class="wrap">
-        <header class="sec-head">
-          <div>
-            <p class="eyebrow">
-              <span class="num">04</span>
-              <span class="line" aria-hidden="true"></span>
-              The style lab
-            </p>
-            <h2 class="sec-title" id="build-title">Build the <em>outfit.</em></h2>
-          </div>
-          <div class="sec-aside">
-            <p>Pick a jacket, shoes and bag. I’ll style a look around your choices and show you the Reel that goes with it.</p>
-            <p class="eyebrow">Three pieces · twenty-seven combinations</p>
-          </div>
-        </header>
-
-        <div class="styler">
-          <div class="styler-console">
-            <div class="picker" role="group" aria-labelledby="jacket-label">
-              <div class="picker-head">
-                <span class="picker-index">01</span>
-                <h3 id="jacket-label">The jacket</h3>
-                <span class="picker-value" data-picker-value="jacket">Boxy denim jacket</span>
-              </div>
-              <div class="options">
-                <button class="option" type="button" data-group="jacket" data-label="Boxy denim jacket" data-tone="clay" aria-pressed="true">
-                  <span class="opt-swatch" aria-hidden="true"></span> Boxy denim
-                </button>
-                <button class="option" type="button" data-group="jacket" data-label="Oversized blazer" data-tone="ink" aria-pressed="false">
-                  <span class="opt-swatch opt-swatch--ink" aria-hidden="true"></span> Oversized blazer
-                </button>
-                <button class="option" type="button" data-group="jacket" data-label="Cropped bomber" data-tone="red" aria-pressed="false">
-                  <span class="opt-swatch opt-swatch--red" aria-hidden="true"></span> Cropped bomber
-                </button>
-              </div>
-            </div>
-
-            <div class="picker" role="group" aria-labelledby="shoes-label">
-              <div class="picker-head">
-                <span class="picker-index">02</span>
-                <h3 id="shoes-label">The shoes</h3>
-                <span class="picker-value" data-picker-value="shoes">Chunky loafers</span>
-              </div>
-              <div class="options">
-                <button class="option" type="button" data-group="shoes" data-label="Chunky loafers" data-tone="clay" aria-pressed="true">
-                  <span class="opt-swatch opt-swatch--paper" aria-hidden="true"></span> Chunky loafers
-                </button>
-                <button class="option" type="button" data-group="shoes" data-label="Pointed boots" data-tone="ink" aria-pressed="false">
-                  <span class="opt-swatch opt-swatch--ink" aria-hidden="true"></span> Pointed boots
-                </button>
-                <button class="option" type="button" data-group="shoes" data-label="Retro sneakers" data-tone="olive" aria-pressed="false">
-                  <span class="opt-swatch opt-swatch--olive" aria-hidden="true"></span> Retro sneakers
-                </button>
-              </div>
-            </div>
-
-            <div class="picker" role="group" aria-labelledby="bag-label">
-              <div class="picker-head">
-                <span class="picker-index">03</span>
-                <h3 id="bag-label">The bag</h3>
-                <span class="picker-value" data-picker-value="bag">Mini shoulder bag</span>
-              </div>
-              <div class="options">
-                <button class="option" type="button" data-group="bag" data-label="Mini shoulder bag" data-tone="butter" aria-pressed="true">
-                  <span class="opt-swatch opt-swatch--butter" aria-hidden="true"></span> Mini shoulder
-                </button>
-                <button class="option" type="button" data-group="bag" data-label="Canvas tote" data-tone="olive" aria-pressed="false">
-                  <span class="opt-swatch opt-swatch--olive" aria-hidden="true"></span> Canvas tote
-                </button>
-                <button class="option" type="button" data-group="bag" data-label="Belt bag" data-tone="red" aria-pressed="false">
-                  <span class="opt-swatch opt-swatch--red" aria-hidden="true"></span> Belt bag
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="styler-stage">
-            <div class="look-board">
-              <div class="look-board-top">
-                <span>Style lab / Look <span class="look-id">001</span></span>
-                <button class="shuffle-btn" id="shuffleLook" type="button">Shuffle <span aria-hidden="true">↻</span></button>
-              </div>
-
-              <div class="look-canvas" id="lookCanvas" data-tone="clay"
-                   role="img"
-                   aria-label="Styled look preview placeholder. Boxy denim jacket, chunky loafers and mini shoulder bag.">
-                <div class="look-canvas-top">
-                  <span>Styled look<br>placeholder</span>
-                  <span>Photo / 4:5<br>Replace me</span>
-                </div>
-                <span class="look-big-mark" aria-hidden="true">A.</span>
-                <div class="look-pins">
-                  <div class="look-pin"><small>Jacket</small><strong id="pinJacket">Boxy denim jacket</strong></div>
-                  <div class="look-pin"><small>Shoes</small><strong id="pinShoes">Chunky loafers</strong></div>
-                  <div class="look-pin"><small>Bag</small><strong id="pinBag">Mini shoulder bag</strong></div>
-                </div>
-              </div>
-
-              <div class="look-board-foot">
-                <p class="look-summary" id="lookSummary" aria-live="polite">
-                  <strong>Boxy denim jacket</strong>, chunky loafers and a mini shoulder bag — the easy, off-duty formula.
-                </p>
-                <a class="btn btn--fill btn--sm" id="watchLook"
-                   href="https://www.instagram.com/yourhandle/"
-                   target="_blank" rel="noopener noreferrer" data-cursor="Reel">
-                  Watch the styling Reel <span class="arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================
-         05 — WHAT I POST
+         04 — WHAT I POST
          ====================================================== -->
     <section class="section posts" id="content" data-chapter="What I post" aria-labelledby="content-title">
       <div class="wrap">
         <header class="sec-head">
           <div>
             <p class="eyebrow">
-              <span class="num">05</span>
+              <span class="num">04</span>
               <span class="line" aria-hidden="true"></span>
               The content mix
             </p>
@@ -2752,7 +2359,7 @@
     </section>
 
     <!-- ======================================================
-         06 — BRAND COLLABS
+         05 — BRAND COLLABS
          Placeholders only. Add real brands once you have
          permission to share campaign results.
          ====================================================== -->
@@ -2761,7 +2368,7 @@
         <header class="sec-head">
           <div>
             <p class="eyebrow">
-              <span class="num">06</span>
+              <span class="num">05</span>
               <span class="line" aria-hidden="true"></span>
               Selected partnerships
             </p>
@@ -2835,7 +2442,7 @@
     </section>
 
     <!-- ======================================================
-         07 — WORK WITH ME
+         06 — WORK WITH ME
          Replace [RATE], [currency] and usage periods before
          sending this page to a brand.
          ====================================================== -->
@@ -2844,7 +2451,7 @@
         <header class="sec-head">
           <div>
             <p class="eyebrow">
-              <span class="num">07</span>
+              <span class="num">06</span>
               <span class="line" aria-hidden="true"></span>
               Packages
             </p>
@@ -2935,7 +2542,7 @@
     </section>
 
     <!-- ======================================================
-         08 — TESTIMONIALS
+         07 — TESTIMONIALS
          Do not publish invented quotes. Add real messages
          with permission and use the speaker's actual name.
          ====================================================== -->
@@ -2944,7 +2551,7 @@
         <header class="sec-head">
           <div>
             <p class="eyebrow">
-              <span class="num">08</span>
+              <span class="num">07</span>
               <span class="line" aria-hidden="true"></span>
               Kind words
             </p>
@@ -2984,7 +2591,7 @@
     </section>
 
     <!-- ======================================================
-         09 — CONTACT
+         08 — CONTACT
          CONTACT_EMAIL lives in the script at the bottom. Keep
          the mailto link and the JS constant in sync.
          ====================================================== -->
@@ -2993,7 +2600,7 @@
         <div class="contact-grid">
           <div>
             <p class="eyebrow">
-              <span class="num">09</span>
+              <span class="num">08</span>
               <span class="line" aria-hidden="true"></span>
               Start something
             </p>
@@ -3068,8 +2675,8 @@
 
   <!-- ========================================================
        LOOKBOOK LIGHTBOX
-       Shared by the lookbook cards, the style lab and filtered
-       results. Values are populated by JavaScript.
+       Shared by the lookbook cards and filtered results.
+       Values are populated by JavaScript.
        ======================================================== -->
   <dialog class="look-dialog" id="lookDialog" aria-labelledby="dialogTitle">
     <button class="dialog-close" id="lookClose" type="button" aria-label="Close look details">✕</button>
@@ -3373,7 +2980,7 @@
 
       /* =====================================================
          LOOKBOOK LIGHTBOX
-         Shared by the lookbook cards and the style lab.
+         Shared by the lookbook cards.
          ===================================================== */
       const dialog = document.getElementById("lookDialog");
       const dialogClose = document.getElementById("lookClose");
@@ -3495,125 +3102,6 @@
           if (lastTrigger && typeof lastTrigger.focus === "function") {
             lastTrigger.focus({ preventScroll: true });
           }
-        });
-      }
-
-      /* =====================================================
-         STYLE LAB — BUILD THE OUTFIT
-         ===================================================== */
-      const styleOptions = Array.from(document.querySelectorAll(".option"));
-      const styleGroups = { jacket: [], shoes: [], bag: [] };
-      const styleState = {};
-      const lookCanvas = document.getElementById("lookCanvas");
-      const pinJacket = document.getElementById("pinJacket");
-      const pinShoes = document.getElementById("pinShoes");
-      const pinBag = document.getElementById("pinBag");
-      const lookSummary = document.getElementById("lookSummary");
-      const watchLook = document.getElementById("watchLook");
-      const shuffleLook = document.getElementById("shuffleLook");
-      const pickerValues = {
-        jacket: document.querySelector('[data-picker-value="jacket"]'),
-        shoes: document.querySelector('[data-picker-value="shoes"]'),
-        bag: document.querySelector('[data-picker-value="bag"]')
-      };
-
-      const lookVibes = {
-        "Boxy denim jacket": "easy, off-duty and a little ’90s",
-        "Oversized blazer": "sharp but never stiff",
-        "Cropped bomber": "a little louder, on purpose"
-      };
-
-      styleOptions.forEach((option) => {
-        const group = option.dataset.group;
-        if (styleGroups[group]) styleGroups[group].push(option);
-      });
-
-      function updateStyleLab() {
-        const jacket = styleState.jacket;
-        const shoes = styleState.shoes;
-        const bag = styleState.bag;
-        if (!jacket || !shoes || !bag) return;
-
-        if (pinJacket) pinJacket.textContent = jacket.label;
-        if (pinShoes) pinShoes.textContent = shoes.label;
-        if (pinBag) pinBag.textContent = bag.label;
-        if (pickerValues.jacket) pickerValues.jacket.textContent = jacket.label;
-        if (pickerValues.shoes) pickerValues.shoes.textContent = shoes.label;
-        if (pickerValues.bag) pickerValues.bag.textContent = bag.label;
-
-        if (lookCanvas) {
-          lookCanvas.dataset.tone = jacket.tone || "clay";
-          lookCanvas.setAttribute(
-            "aria-label",
-            `Styled look preview placeholder: ${jacket.label}, ${shoes.label} and ${bag.label}. Replace this box with a styled outfit photo.`
-          );
-        }
-
-        if (lookSummary) {
-          const vibe = lookVibes[jacket.label] || "the kind of look you build around one piece";
-          lookSummary.textContent = `${jacket.label}, ${shoes.label.toLowerCase()} and ${bag.label.toLowerCase()} — ${vibe}.`;
-        }
-      }
-
-      function chooseOption(button) {
-        const group = button.dataset.group;
-        if (!styleGroups[group]) return;
-        styleGroups[group].forEach((option) => {
-          option.setAttribute("aria-pressed", String(option === button));
-        });
-        styleState[group] = {
-          label: button.dataset.label,
-          tone: button.dataset.tone
-        };
-        updateStyleLab();
-      }
-
-      styleOptions.forEach((option) => {
-        const group = option.dataset.group;
-        if (option.getAttribute("aria-pressed") === "true" && group) {
-          styleState[group] = {
-            label: option.dataset.label,
-            tone: option.dataset.tone
-          };
-        }
-        option.addEventListener("click", () => chooseOption(option));
-      });
-
-      if (shuffleLook) {
-        shuffleLook.addEventListener("click", () => {
-          ["jacket", "shoes", "bag"].forEach((group) => {
-            const options = styleGroups[group];
-            if (!options || options.length === 0) return;
-            const randomOption = options[Math.floor(Math.random() * options.length)];
-            chooseOption(randomOption);
-          });
-        });
-      }
-
-      if (watchLook) {
-        watchLook.addEventListener("click", (event) => {
-          if (!dialog) return; // Let the Instagram fallback work without the dialog.
-          event.preventDefault();
-          const jacket = styleState.jacket;
-          const shoes = styleState.shoes;
-          const bag = styleState.bag;
-          if (!jacket || !shoes || !bag) return;
-
-          lastTrigger = watchLook;
-          currentDialogList = [];
-          currentDialogIndex = -1;
-          renderLook(
-            {
-              title: `The ${jacket.label} edit`,
-              kind: "Style lab Reel",
-              views: "[XXK views]",
-              note: `[Add the styling note for this combination — why these pieces work together, the proportions, or the moment that made the Reel. Pieces: ${jacket.label}, ${shoes.label.toLowerCase()}, ${bag.label.toLowerCase()}.]`,
-              tone: jacket.tone,
-              indexLabel: "Style lab"
-            },
-            { showNav: false }
-          );
-          openDialog();
         });
       }
 
